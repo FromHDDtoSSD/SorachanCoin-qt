@@ -763,7 +763,7 @@ void miner::IncrementExtraNonce(CBlock *pblock, CBlockIndex *pindexPrev, unsigne
     ++nExtraNonce;
 
     unsigned int nHeight = pindexPrev->get_nHeight() + 1;    // Height first in coinbase required for block.version=2
-    pblock->set_vtx(0).set_vin(0).set_scriptSig((CScript() << nHeight << CBigNum(nExtraNonce)) + block_info::COINBASE_FLAGS);
+    pblock->set_vtx(0).set_vin(0).set_scriptSig((CScript() << nHeight << CScriptNum(nExtraNonce)) + block_info::COINBASE_FLAGS);
     assert(pblock->get_vtx(0).get_vin(0).get_scriptSig().size() <= 100);
 
     pblock->set_hashMerkleRoot(pblock->BuildMerkleTree());

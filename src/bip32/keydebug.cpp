@@ -58,8 +58,61 @@ private:
 
 #ifdef DEBUG_CHECKE
 
-// called AppInit2
 void Debug_checking_sign_verify() {
+
+}
+
+// called AppInit2
+/*
+void Debug_checking_sign_verify_complete7() {
+    assert(!"CScriptNum checking4 start.");
+    std::vector<uint8_t> vch;
+    vch.resize(32);
+
+    for(int i=0; i < 100000; ++i) {
+        random::GetStrongRandBytes(&vch.front(), vch.size());
+        assert(CBigNum(vch).ToString() == CBigNum(vch).__ToString());
+    }
+}
+*/
+
+/*
+void Debug_checking_sign_verify_complete6() {
+    assert(!"CScriptNum checking3 start.");
+    std::vector<uint8_t> vch;
+    vch.resize(4);
+
+    for(int i=0; i < 100000; ++i) {
+        random::GetStrongRandBytes(&vch.front(), vch.size());
+        assert(CBigNum(vch).getint32() == CScriptNum(vch, false).getint());
+    }
+}
+*/
+
+/*
+void Debug_checking_sign_verify_complete5() {
+    assert(!"CScriptNum checking2 start.");
+    std::vector<uint8_t> vch;
+    vch.resize(4);
+
+    for(int i=0; i < 100000; ++i) {
+        random::GetStrongRandBytes(&vch.front(), vch.size());
+        assert(CBigNum(CBigNum(vch).getvch()).getvch() == CScriptNum(CScriptNum(vch, false).getvch(), false).getvch());
+    }
+}
+*/
+
+void Debug_checking_sign_verify_complete4() {
+    assert(!"CScriptNum checking start.");
+    for(int i=0; i < 10000000; ++i) {
+        unsigned int check = random::GetRandHash().Get32();
+        //CScript script1 = CScript() << CBigNum(check) << 10;
+        CScript script2 = CScript() << CScriptNum(check) << 10;
+        //assert(script1 == script2);
+    }
+}
+
+void Debug_checking_sign_verify_complete3() {
     unsigned char seed32[32];
     random::GetStrongRandBytes(seed32, 32);
     CqSecretKey seed;

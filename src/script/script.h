@@ -325,7 +325,7 @@ public:
 private:
     static std::string ValueString(const script_vector &vch) {
         if (vch.size() <= 4)
-            return tfm::format("%d", CBigNum(vch).getint32());
+            return tfm::format("%d", CScriptNum(vch, false).getint32());
         else
             return util::HexStr(vch);
     }
@@ -405,7 +405,8 @@ public:
 
     explicit CScript(ScriptOpcodes::opcodetype b) { operator<<(b); }
     explicit CScript(const uint256 &b) { operator<<(b); }
-    explicit CScript(const CBigNum &b) { operator<<(b); }
+    //explicit CScript(const CBigNum &b) { operator<<(b); }
+    explicit CScript(const CScriptNum &b) { operator<<(b); }
     explicit CScript(const script_vector &b) { operator<<(b); }
 
     CScript &operator<<(int8_t  b) { return push_int64(b); }
@@ -491,9 +492,11 @@ public:
         return *this;
     }
 
+    /*
     CScript &operator<<(const CBigNum &b) {
         return (*this) << b.getvch();
     }
+    */
 
     CScript &operator<<(const CScriptNum &b) {
         return (*this) << b.getvch();

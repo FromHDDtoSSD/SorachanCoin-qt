@@ -2465,7 +2465,7 @@ bool Script_util::Solver(const CScript &scriptPubKey, TxnOutputType::txnouttype 
             throw std::runtime_error("EvalScript CastToBigNum : overflow");
         }
         // Get rid of extra leading zeros
-        return CBigNum(CBigNum(vch).getvch());
+        return CScriptNum(CScriptNum(vch, true).getvch(), true);
     };
 
     // Templates
@@ -2595,7 +2595,7 @@ bool Script_util::Solver(const CScript &scriptPubKey, TxnOutputType::txnouttype 
                 // Up to four-byte integer pushed onto vSolutions
                 //
                 try {
-                    CBigNum bnVal = CastToBigNum(vch1);
+                    CScriptNum bnVal = CastToBigNum(vch1);
                     if (bnVal <= 16) {
                         break; // It's better to use ScriptOpcodes::OP_0 ... ScriptOpcodes::OP_16 for small integers.
                     }

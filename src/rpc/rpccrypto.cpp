@@ -579,7 +579,7 @@ static bool sora2mining_local_getwork() {
     txCoinBase.set_vin(0).set_prevout().SetNull();
     uint32_t nExtraNonce = 0;
     int32_t nHeight = block_info::nBestHeight + 1;
-    txCoinBase.set_vin(0).set_scriptSig((CScript() << nHeight << CBigNum(nExtraNonce)) + block_info::COINBASE_FLAGS);
+    txCoinBase.set_vin(0).set_scriptSig((CScript() << nHeight << CScriptNum(nExtraNonce)) + block_info::COINBASE_FLAGS);
     txCoinBase.set_vout().resize(1);
     static CReserveKey reservekey(entry::pwalletMain);
     txCoinBase.set_vout(0).set_scriptPubKey().SetDestination(reservekey.GetReservedKey().GetID());

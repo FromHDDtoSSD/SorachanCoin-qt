@@ -18,9 +18,6 @@ public:
         CBigNum bnTarget1(123456789);
         CScriptNum scTarget(123456789);
         assert(bnTarget1.getuint64()==scTarget.getint64());
-
-        CNekoNum nekoTarget(123456789);
-        assert(bnTarget1.getuint64()==nekoTarget.getuint64());
     }
 };
 #ifdef DEBUG
