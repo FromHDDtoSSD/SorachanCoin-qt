@@ -6,8 +6,8 @@ bin_PROGRAMS = SorachanCoind
 endif
 
 INCLUDES = -I../library/boost_1_68_0/include -I../library/libressl-2.8.2/include -I../library/sqlite/include
-SorachanCoind_CXXFLAGS = -std=c++11 -DUSE_QUANTUM -DWALLET_SQL_MODE -DBLK_SQL_MODE -DUSE_IPV6 -DBOOST_NO_CXX11_SCOPED_ENUMS -w -Wno-delete-incomplete -Wno-deprecated-declarations -Wno-placement-new
-SorachanCoin_cli_CXXFLAGS = -std=c++11 -DUSE_QUANTUM -DWALLET_SQL_MODE -DBLK_SQL_MODE -DUSE_IPV6 -DBOOST_NO_CXX11_SCOPED_ENUMS -w -Wno-delete-incomplete -Wno-deprecated-declarations -Wno-placement-new
+SorachanCoind_CXXFLAGS = -std=c++11 -DUSE_QUANTUM -DWALLET_SQL_MODE -DWALLET_SQL_MODE -DBLK_SQL_MODE -DUSE_IPV6 -DBOOST_NO_CXX11_SCOPED_ENUMS -w -Wno-delete-incomplete -Wno-deprecated-declarations -Wno-placement-new
+SorachanCoin_cli_CXXFLAGS = -std=c++11 -DUSE_QUANTUM -DWALLET_SQL_MODE -DWALLET_SQL_MODE -DBLK_SQL_MODE -DUSE_IPV6 -DBOOST_NO_CXX11_SCOPED_ENUMS -w -Wno-delete-incomplete -Wno-deprecated-declarations -Wno-placement-new
 if CLI_MODE
 SorachanCoin_cli_CXXFLAGS += -DCLI_MODE_ENABLE
 endif
@@ -147,6 +147,7 @@ SorachanCoind_SOURCES = \
  Lyra2RE/skein.c \
  addrman.cpp \
  alert.cpp \
+ bignum.cpp \
  checkpoints.cpp \
  crypter.cpp \
  cryptogram.cpp \
@@ -289,6 +290,7 @@ SorachanCoin_cli_SOURCES = \
  Lyra2RE/skein.c \
  addrman.cpp \
  alert.cpp \
+ bignum.cpp \
  checkpoints.cpp \
  crypter.cpp \
  cryptogram.cpp \

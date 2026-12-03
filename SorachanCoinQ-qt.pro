@@ -1,5 +1,5 @@
 TEMPLATE = app
-VERSION = 3.126.17
+VERSION = 3.128.17
 
 INCLUDEPATH += src src/json src/qt
 QT += core gui network
@@ -880,6 +880,7 @@ SOURCES += \
     src/irc.cpp \
     src/checkpoints.cpp \
     src/addrman.cpp \
+    src/bignum.cpp \
     src/db.cpp \
     src/walletdb.cpp \
     src/db_addr.cpp \

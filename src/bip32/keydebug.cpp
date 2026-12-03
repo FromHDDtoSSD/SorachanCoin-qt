@@ -62,6 +62,23 @@ void Debug_checking_sign_verify() {
 
 }
 
+/*
+void Debug_checking_sign_verify_under_development() {
+    assert(!"CScriptNum checking5 start.");
+    CBigNum bn(457);
+    CStakeNum bn2(457);
+
+    for(int i=0; i < 10; ++i) {
+        bn *= 2;
+        bn2 *= 2;
+        bn -= 12345;
+        bn2 -= 12345;
+    }
+
+    assert(bn.ToString() == bn2.ToString());
+}
+*/
+
 // called AppInit2
 /*
 void Debug_checking_sign_verify_complete7() {
