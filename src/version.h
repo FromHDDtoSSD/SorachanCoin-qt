@@ -84,7 +84,7 @@ public:
 
 // display version
 #define DISPLAY_VERSION_MAJOR        3
-#define DISPLAY_VERSION_MINOR        128
+#define DISPLAY_VERSION_MINOR        129
 #define DISPLAY_VERSION_REVISION     17
 
 #endif
