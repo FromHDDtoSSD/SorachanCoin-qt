@@ -282,6 +282,19 @@ public:
         return Exists(std::string("qaipubkey"));
     }
 
+    bool WriteFips204Pubkey(const qkey_vector &vch) {
+        dbparam::IncWalletUpdate();
+        return Write(std::string("fips204pubkey"), vch);
+    }
+
+    bool ReadFips204Pubkey(qkey_vector &vch) { // This Fips204 public key will be read as needed because there may be a need to use it before the first read by the iterator.
+        return Read(std::string("fips204pubkey"), vch);
+    }
+
+    bool ExistsFips204Pubkey() {
+        return Exists(std::string("fips204pubkey"));
+    }
+
     bool WriteAitx03(const script_vector &qrandvch, const CAITransaction03 &aitx03) {
         if(qrandvch.size() != 33)
             return false;

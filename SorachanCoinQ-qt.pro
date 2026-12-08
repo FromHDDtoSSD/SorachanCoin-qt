@@ -1,5 +1,5 @@
 TEMPLATE = app
-VERSION = 3.129.17
+VERSION = 3.132.17
 
 INCLUDEPATH += src src/json src/qt
 QT += core gui network

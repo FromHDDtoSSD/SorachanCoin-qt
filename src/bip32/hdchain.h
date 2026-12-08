@@ -71,11 +71,11 @@ public:
     bool InValidKeyseed(); // to invalid privkey
 
     // quantum resistance
-    CqSecretKey GetSecretKey();
-    CqPubKey_fips204 GetPubKeyFips204();
-    CqPubKey GetPubKey();
-    CqPubKey GetPubKeyQai();
-    CqKeyID GetKeyID();
+    CqSecretKey GetSecretKey(); // quantum resistance private key
+    CqPubKey_fips204 GetPubKeyFips204(); // ML-DSA-44 quantum resistance public key
+    //CqPubKey GetPubKey();
+    CqPubKey GetPubKeyQai(); // hash base quantum resistance public key
+    //CqKeyID GetKeyID();
 
 private:
     hd_wallet() : pkeyseed(nullptr) {

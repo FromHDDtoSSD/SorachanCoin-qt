@@ -341,6 +341,7 @@ json_spirit::Value CRPCTable::gethdwalletinfo(const json_spirit::Array &params, 
     return obj;
 }
 
+/*
 json_spirit::Value CRPCTable::getqpubkey(const json_spirit::Array &params, bool fHelp)
 {
     if (fHelp || params.size() != 0) {
@@ -362,6 +363,7 @@ json_spirit::Value CRPCTable::getqpubkey(const json_spirit::Array &params, bool 
     std::string addr = std::string("0x") + qid;
     return addr;
 }
+*/
 
 json_spirit::Value CRPCTable::createhdwallet(const json_spirit::Array &params, bool fHelp)
 {
@@ -464,8 +466,8 @@ CBitcoinAddress CRPCTable::CreateNewQaiAddress(CScript *create_redeem/* = nullpt
 
     if(! hd_wallet::get().enable)
         throw bitjson::JSONRPCError(RPC_INVALID_REQUEST, "Error: HD Wallet disable");
-    if (entry::pwalletMain->IsLocked())
-        throw bitjson::JSONRPCError(RPC_INVALID_REQUEST, "Error: HD Wallet locked");
+    //if (entry::pwalletMain->IsLocked())
+    //    throw bitjson::JSONRPCError(RPC_INVALID_REQUEST, "Error: HD Wallet locked");
 
     //
     // Generate a new key that is added to wallet
@@ -529,8 +531,8 @@ CBitcoinAddress CRPCTable::CreateNewFips204Address(CScript *create_redeem/* = nu
 
     if(! hd_wallet::get().enable)
         throw bitjson::JSONRPCError(RPC_INVALID_REQUEST, "Error: HD Wallet disable");
-    if (entry::pwalletMain->IsLocked())
-        throw bitjson::JSONRPCError(RPC_INVALID_REQUEST, "Error: HD Wallet locked");
+    //if (entry::pwalletMain->IsLocked())
+    //    throw bitjson::JSONRPCError(RPC_INVALID_REQUEST, "Error: HD Wallet locked");
 
     //
     // Generate a new key that is added to wallet
@@ -571,8 +573,8 @@ CBitcoinAddress CRPCTable::CreateNewSchnorrAddress(size_t agg_size/* = XOnlyAggW
 
     if(! hd_wallet::get().enable)
         throw bitjson::JSONRPCError(RPC_INVALID_REQUEST, "Error: HD Wallet disable");
-    if (entry::pwalletMain->IsLocked())
-        throw bitjson::JSONRPCError(RPC_INVALID_REQUEST, "Error: HD Wallet locked");
+    //if (entry::pwalletMain->IsLocked())
+    //    throw bitjson::JSONRPCError(RPC_INVALID_REQUEST, "Error: HD Wallet locked");
 
     //
     // Generate a new key that is added to wallet
@@ -750,8 +752,8 @@ CBitcoinAddress CRPCTable::CreateNewCipherAddress(const std::string &recipient_p
 
     if(!hd_wallet::get().enable)
         throw bitjson::JSONRPCError(RPC_INVALID_REQUEST, "Error: HD Wallet disable");
-    if (entry::pwalletMain->IsLocked())
-        throw bitjson::JSONRPCError(RPC_INVALID_REQUEST, "Error: HD Wallet locked");
+    //if (entry::pwalletMain->IsLocked())
+    //    throw bitjson::JSONRPCError(RPC_INVALID_REQUEST, "Error: HD Wallet locked");
 
     //
     // Generate a new key that is added to wallet

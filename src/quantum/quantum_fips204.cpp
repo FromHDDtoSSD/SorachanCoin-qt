@@ -109,9 +109,9 @@ qkey_vector CqPubKey_fips204::GetRandHash() {
     ::memset(&buf.front(), 0xFF, 33);
     buf[0] = 0x02;
     buf[1] = QaiVersion;
-    if(!map_arg::GetBoolArg(std::string("-restorehdwallet"))) {
-        random::GetStrongRandBytes(&buf[2], 20);
-    }
+    //if(!map_arg::GetBoolArg(std::string("-restorehdwallet"))) { // Abolished
+    //    random::GetStrongRandBytes(&buf[2], 20);
+    //}
     return buf;
 }
 

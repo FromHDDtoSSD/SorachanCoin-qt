@@ -338,14 +338,43 @@ CqSecretKey hd_wallet::GetSecretKey() {
 }
 
 CqPubKey_fips204 hd_wallet::GetPubKeyFips204() {
+    CWalletDB walletdb(entry::pwalletMain->strWalletFile, entry::pwalletMain->strWalletLevelDB, entry::pwalletMain->strWalletSqlFile);
+    {
+        LOCK(entry::pwalletMain->cs_wallet);
+        if (walletdb.ExistsFips204Pubkey()) {
+            qkey_vector qpubvch;
+            if(walletdb.ReadFips204Pubkey(qpubvch)) {
+                CqPubKey_fips204 qpub;
+                if(qpub.RecoverCompact(qpubvch)) {
+                    if(qpub.IsFullyValid_BIP66())
+                        return qpub;
+                }
+            }
+        }
+    }
+
+    ///////////////////////////////////////////////////////////////
+
+    if(! enable)
+        throw std::runtime_error("invalid HD Wallet.");
+    if(entry::pwalletMain->IsLocked())
+        throw std::runtime_error("locked HD Wallet.");
+
     CqKey_fips204 qkey(hd_wallet::GetSecretKey());
-    return qkey.GetPubKey();
+    CqPubKey_fips204 pubkey = qkey.GetPubKey();
+    if(! pubkey.IsFullyValid_BIP66())
+        throw std::runtime_error("invalid CqPubKey_fips204.");
+
+    return pubkey;
 }
 
+/*
 CqKeyID hd_wallet::GetKeyID() { // get a compact pubkey keyid (1024 bytes)
     return GetPubKey().GetID();
 }
+*/
 
+/*
 CqPubKey hd_wallet::GetPubKey() {
     CWalletDB walletdb(entry::pwalletMain->strWalletFile, entry::pwalletMain->strWalletLevelDB, entry::pwalletMain->strWalletSqlFile);
     if(! enable)
@@ -364,6 +393,7 @@ CqPubKey hd_wallet::GetPubKey() {
 
     return pubkey;
 }
+*/
 
 CqPubKey hd_wallet::GetPubKeyQai() {
     CWalletDB walletdb(entry::pwalletMain->strWalletFile, entry::pwalletMain->strWalletLevelDB, entry::pwalletMain->strWalletSqlFile);
@@ -381,6 +411,8 @@ CqPubKey hd_wallet::GetPubKeyQai() {
         }
     }
 
+    ///////////////////////////////////////////////////////////////
+
     if(! enable)
         throw std::runtime_error("invalid HD Wallet.");
     if(entry::pwalletMain->IsLocked())
@@ -395,135 +427,7 @@ CqPubKey hd_wallet::GetPubKeyQai() {
     if(! pubkey.IsFullyValid_BIP66())
         throw std::runtime_error("invalid CqPubKey.");
 
-    {
-        LOCK(entry::pwalletMain->cs_wallet);
-        if (!walletdb.ExistsQAIPubkey())
-            walletdb.WriteQAIPubkey(pubkey.GetVch());
-    }
     return pubkey;
-}
-
-// called AppInit2
-/* valid OK
-void Debug_checking_sign_verify2() {
-    if(hd_wallet::get().enable == false)
-        return;
-
-    // 128 bytes sig Quantum check
-    const char *data = "SorachanCoin 128 bytes sig quantum sign";
-    const char *data2 = "SorachanCoin Qai transaction verify";
-    qkey_vector sig, sig2;
-    CqPubKey qpubkey = hd_wallet::get().GetPubKeyQai();
-    CqKey qkey(hd_wallet::get().GetSecretKey());
-    uint256 hash;
-    CHash256().Write((unsigned char *)data, ::strlen(data)).Finalize(hash.begin());
-    uint256 hash2;
-    CHash256().Write((unsigned char *)data2, ::strlen(data2)).Finalize(hash2.begin());
-    qkey.SignQai(hash, sig);
-    qkey.SignQai(hash2, sig2);
-    assert(sig.size()==128 && sig2.size()==128);
-    assert(sig != sig2);
-    if(qpubkey.VerifyQai(hash, sig)) {
-        debugcs::instance() << "VerifyQai OK" << debugcs::endl();
-    }
-
-    // getvch check
-    qkey_vector vchqpub = qpubkey.GetVch();
-    CqPubKey qpubkey2;
-    qpubkey2.RecoverCompact(vchqpub);
-    if(qpubkey == qpubkey2) {
-        debugcs::instance() << "GetVch RecoverCompact OK" << debugcs::endl();
-    }
-
-    // verify check for signature
-    bool ret = true;
-    for(int i=0; i < 128; ++i) {
-        sig[i] += 0x0A;
-        if(qpubkey.VerifyQai(hash, sig)) {
-            ret = false;
-            break;
-        }
-    }
-    if(!ret) {
-        assert(!"Verify invalid in signature");
-    } else {
-        debugcs::instance() << "All verify valid OK in signature" << debugcs::endl();
-    }
-
-    // verify check for hash
-    ret = true;
-    for(int i=0; i < 32; ++i) {
-        *(hash.begin() + i) += 0x0A;
-        if(qpubkey.VerifyQai(hash, sig)) {
-            ret = false;
-            break;
-        }
-    }
-    if(!ret) {
-        assert(!"Verify invalid in target hash");
-    } else {
-        debugcs::instance() << "All verify valid OK in target hash" << debugcs::endl();
-    }
-
-    if(!qpubkey.VerifyQai(hash2, sig)) {
-        debugcs::instance() << "Verify check ok (invalid)" << debugcs::endl();
-    }
-    if(!qpubkey.VerifyQai(hash, sig2)) {
-        debugcs::instance() << "Verify check ok (invalid)" << debugcs::endl();
-    }
-
-    // for verify check
-    ret = true;
-    for(int i=0; i < 100000; ++i) {
-        unsigned char buf[32];
-        random::GetStrongRandBytes(buf, 32);
-        uint256 hash3;
-        CHash256().Write((unsigned char *)buf, 32).Finalize(hash3.begin());
-        qkey_vector sig3;
-        qkey.SignQai(hash, sig3);
-        assert(sig3.size() == 128);
-        if(!qpubkey.VerifyQai(hash, sig3)) {
-            ret = false;
-            break;
-        }
-    }
-    if(!ret) {
-        assert(!"for Verify some invalid");
-    } else {
-        debugcs::instance() << "for Verify All valid OK" << debugcs::endl();
-    }
-}
-*/
-
-namespace hd_wallet_debug {
-    int _debug_depth = 0;
-    bool hd_enabled = false;
-    static CPrivKey *_debug_data = nullptr;
-
-    void create_seed(std::string seed) {
-        CExtKey key;
-        _debug_data = new CPrivKey;
-        bool ret = key.SetSeed((const unsigned char *)seed.c_str(), seed.size());
-        __printf("seed master ret : %d\n", ret);
-        __printf("seed master : %s\n", key.privkey_.GetPubKey().GetID().GetHex().c_str());
-        _debug_data->resize(CExtKey::BIP32_EXTKEY_SIZE);
-        key.Encode(&_debug_data->front());
-        hd_enabled = true;
-    }
-
-    void get_key() {
-        CExtKey key1, key2;
-        bool ret1 = key1.Decode(_debug_data->data());
-        bool ret2 = key1.Derive(key2, _debug_depth);
-        __printf("seed %d ret1:%d ret2:%d\n", _debug_depth, ret1, ret2);
-        __printf("seed fingerprint:%c %c %c %c\n", key2.vchFingerprint_[0], key2.vchFingerprint_[1], key2.vchFingerprint_[2], key2.vchFingerprint_[3]);
-        __printf("seed chaincode:%s\n", key2.chaincode_.GetHex().c_str());
-        __printf("seed child:%d depth:%d\n", key2.nChild_, key2.nDepth_);
-        __printf("seed %d : %s\n", _debug_depth, key2.privkey_.GetPubKey().GetID().GetHex().c_str());
-        ++_debug_depth;
-        bool ret3 = key2.Encode(&_debug_data->front());
-        __printf("seed ret3:%d\n", ret3);
-    }
 }
 
 CSeedSecret hd_create::CreateSeed(const std::vector<SecureString> &passphrase16) {
@@ -545,119 +449,146 @@ CSeedSecret hd_create::CreateSeed(const std::vector<SecureString> &passphrase16)
 }
 
 bool hd_create::CreateHDWallet(bool fFirstcreation_wallet, const CSeedSecret &seedIn) {
+    LOCK(entry::pwalletMain->cs_wallet);
+
     if(entry::pwalletMain->IsCrypted())
         return false;
 
-    if(hd_wallet::get().enable==false) {
-        LOCK(entry::pwalletMain->cs_wallet);
-        CSeedSecret seed;
-        if(! seedIn.empty()) {
-            seed = seedIn;
-        } else {
-            seed.resize(32);
-            random::GetStrongRandBytes(&seed.front(), seed.size());
-        }
+    if(hd_wallet::get().enable)
+        return false;
 
-        if(seed.size() < 16)
-            return false;
-        if(! hd_wallet::get().create_seed(seed, hd_wallet::get().vchextkey, hd_wallet::get().reserved_pubkey)) {
-            return false;
-        }
-
-        hd_wallet::get().pkeyseed = new (std::nothrow) CExtKey;
-        if(! hd_wallet::get().pkeyseed)
-            return false;
-        if(! hd_wallet::get().pkeyseed->Decode(hd_wallet::get().vchextkey.data()))
-            return false;
-        hd_wallet::get().cryptosalt.clear();
-        hd_wallet::get().fcryptoseed = false;
-        hd_wallet::get().enable = true;
-
-        //entry::pwalletMain->TopUpKeyPool();
-        entry::pwalletMain->NewKeyPool(hdkeys_reserve_pubkey_to_pool);
-
-        if(fFirstcreation_wallet) {
-            return true;
-        }
-
-        // Rescan
-        // whenever a key is imported, we need to scan the whole chain
-        int32_t retry_counter = 0;
-        bool fRescan = false;
-        while (retry_counter++ <= 3) {
-            try {
-                const int rescan_begin = (!args_bool::fTestNet) ? 625000 : 197000;
-                const CBlockIndex *pnext = block_info::pindexGenesisBlock->get_pnext();
-                for(int i=0; i < rescan_begin; ++i) { // mainnet, after 625000
-                    if(! pnext)
-                        break;
-                    pnext = pnext->get_pnext();
-                }
-                if(pnext) {
-                    entry::pwalletMain->nTimeFirstKey = 1; // 0 would be considered 'no value'
-                    int ret = entry::pwalletMain->ScanForWalletTransactions(pnext, true);
-                    /*
-                    try {
-                        for(int i=0; i < ret; ++i) {
-                            json_spirit::Array obj;
-                            CRPCTable::getnewaddress(obj, false);
-                        }
-                    }
-                    catch (const json_spirit::Object &err) {
-                        // err.at(1).value_.get_str()
-                    }
-                    catch (const std::exception &) {}
-                    */
-                    //entry::pwalletMain->ReacceptWalletTransactions();
-                }
-                fRescan = true;
-                break;
-            } catch (const std::exception &) {
-                // do nothing, retry
-            }
-        }
-        if(! fRescan)
-            return false;
-
-        try {
-            for(int i=0; i < 30; ++i) {
-                json_spirit::Array obj;
-                CRPCTable::getnewqaiaddress(obj, false);
-                CRPCTable::getnewschnorraddress(obj, false);
-                CRPCTable::getnewfips204address(obj, false);
-            }
-        }
-        catch (const json_spirit::Object &err) {
-            // err.at(1).value_.get_str()
-        }
-        catch (const std::exception &) {}
-        retry_counter = 0;
-        fRescan = false;
-        while (retry_counter++ <= 3) {
-            try {
-                const int rescan_begin = (!args_bool::fTestNet) ? 625000 : 197000;
-                const CBlockIndex *pnext = block_info::pindexGenesisBlock->get_pnext();
-                for(int i=0; i < rescan_begin; ++i) { // mainnet, after 625000
-                    if(! pnext)
-                        break;
-                    pnext = pnext->get_pnext();
-                }
-                if(pnext) {
-                    entry::pwalletMain->nTimeFirstKey = 1; // 0 would be considered 'no value'
-                    entry::pwalletMain->ScanForWalletTransactions(pnext, true);
-                    entry::pwalletMain->ReacceptWalletTransactions();
-                }
-                fRescan = true;
-                break;
-            } catch (const std::exception &) {
-                // do nothing, retry
-            }
-        }
-
-        return fRescan;
+    CSeedSecret seed;
+    if(! seedIn.empty()) {
+        seed = seedIn;
     } else {
+        seed.resize(32);
+        random::GetStrongRandBytes(&seed.front(), seed.size());
+    }
+
+    if(seed.size() < 16)
+        return false;
+    if(! hd_wallet::get().create_seed(seed, hd_wallet::get().vchextkey, hd_wallet::get().reserved_pubkey)) {
         return false;
     }
 
-    return false;
+    hd_wallet::get().pkeyseed = new (std::nothrow) CExtKey;
+    if(! hd_wallet::get().pkeyseed)
+        return false;
+    if(! hd_wallet::get().pkeyseed->Decode(hd_wallet::get().vchextkey.data()))
+        return false;
+    hd_wallet::get().cryptosalt.clear();
+    hd_wallet::get().fcryptoseed = false;
+    hd_wallet::get().enable = true;
+
+    // QAI(hash base) publickey register
+    CWalletDB walletdb(entry::pwalletMain->strWalletFile, entry::pwalletMain->strWalletLevelDB, entry::pwalletMain->strWalletSqlFile);
+    CqKey qkey(hd_wallet::get().GetSecretKey());
+    if(! qkey.IsValid())
+        return false;
+    CqPubKey pubkey = qkey.GetPubKeyQai();
+    if(! pubkey.IsFullyValid_BIP66())
+        return false;
+    {
+        LOCK(entry::pwalletMain->cs_wallet);
+        if (!walletdb.ExistsQAIPubkey()) {
+            if(!walletdb.WriteQAIPubkey(pubkey.GetVch()))
+                return false;
+        }
+    }
+
+    // ML-DSA-44 publickey register
+    CqKey_fips204 qkey_fips204(hd_wallet::get().GetSecretKey());
+    if(! qkey_fips204.IsValid())
+        return false;
+    CqPubKey_fips204 pubkey_fips204 = qkey_fips204.GetPubKey();
+    if(! pubkey_fips204.IsFullyValid_BIP66())
+        return false;
+    {
+        LOCK(entry::pwalletMain->cs_wallet);
+        if (!walletdb.ExistsFips204Pubkey()) {
+            if(!walletdb.WriteFips204Pubkey(pubkey_fips204.GetVch()))
+                return false;
+        }
+    }
+
+    //entry::pwalletMain->TopUpKeyPool();
+    entry::pwalletMain->NewKeyPool(hdkeys_reserve_pubkey_to_pool);
+
+    // Normal HD Wallet
+    if(fFirstcreation_wallet) {
+        return true;
+    }
+
+    //////////////////////////////////////////////////////////////////////////////////////
+
+    // Rescan
+    // whenever a key is imported, we need to scan the whole chain
+    try {
+        const int rescan_begin = (!args_bool::fTestNet) ? 625000 : 197000;
+        const CBlockIndex *pnext = block_info::pindexGenesisBlock->get_pnext();
+        for(int i=0; i < rescan_begin; ++i) { // mainnet, after 625000
+            if(! pnext)
+                break;
+            pnext = pnext->get_pnext();
+        }
+        if(pnext) {
+            entry::pwalletMain->nTimeFirstKey = 1; // 0 would be considered 'no value'
+            entry::pwalletMain->ScanForWalletTransactions(pnext, true);
+            /*
+            try {
+                for(int i=0; i < ret; ++i) {
+                    json_spirit::Array obj;
+                    CRPCTable::getnewaddress(obj, false);
+                }
+            }
+            catch (const json_spirit::Object &err) {
+                // err.at(1).value_.get_str()
+            }
+            catch (const std::exception &) {}
+            */
+            //entry::pwalletMain->ReacceptWalletTransactions();
+        }
+    } catch (const std::exception &) {
+        return false;
+    }
+
+    // Reserved register
+    const int nFips204 = 20000;
+    const int nOther = 10;
+    try {
+        for(int i=0; i < nOther; ++i) {
+            json_spirit::Array obj;
+            CRPCTable::getnewqaiaddress(obj, false);
+            CRPCTable::getnewschnorraddress(obj, false);
+        }
+        for(int i=0; i < nFips204; ++i) { // main PQC is ML-DSA-44
+            json_spirit::Array obj;
+            CRPCTable::getnewfips204address(obj, false);
+        }
+    }
+    catch (const json_spirit::Object &) {
+        return false;
+    }
+    catch (const std::exception &) {
+        return false;
+    }
+
+    try {
+        const int rescan_begin = (!args_bool::fTestNet) ? 625000 : 197000;
+        const CBlockIndex *pnext = block_info::pindexGenesisBlock->get_pnext();
+        for(int i=0; i < rescan_begin; ++i) { // mainnet, after 625000
+            if(! pnext)
+                break;
+            pnext = pnext->get_pnext();
+        }
+        if(pnext) {
+            entry::pwalletMain->nTimeFirstKey = 1; // 0 would be considered 'no value'
+            entry::pwalletMain->ScanForWalletTransactions(pnext, true);
+            entry::pwalletMain->ReacceptWalletTransactions();
+        }
+    } catch (const std::exception &) {
+        return false;
+    }
+
+    return true;
 }

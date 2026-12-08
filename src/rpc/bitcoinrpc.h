@@ -279,7 +279,7 @@ private:
         bool okSafeMode;
         bool unlocked;
     };
-    static const CRPCCommand vRPCCommands[113];    // Bitcoin RPC Command
+    static const CRPCCommand vRPCCommands[112];    // Bitcoin RPC Command
 
     //
     // map command
@@ -407,7 +407,7 @@ public:
     //static json_spirit::Value getnewethlock(const json_spirit::Array &params, bool fHelp);
     static json_spirit::Value getkeyentangle(const json_spirit::Array &params, bool fHelp);
     static json_spirit::Value gethdwalletinfo(const json_spirit::Array &params, bool fHelp);
-    static json_spirit::Value getqpubkey(const json_spirit::Array &params, bool fHelp);
+    //static json_spirit::Value getqpubkey(const json_spirit::Array &params, bool fHelp);
     static json_spirit::Value createhdwallet(const json_spirit::Array &params, bool fHelp);
     static json_spirit::Value restorehdwallet(const json_spirit::Array &params, bool fHelp);
     static json_spirit::Value getaccountaddress(const json_spirit::Array &params, bool fHelp);
