@@ -1,7 +1,7 @@
 
 Copyright (c) 2009-2012 Bitcoin Developers
 Copyright (c) 2013 NovaCoin Developers
-Copyright (c) 2018-2019 SorachanCoin Developers
+Copyright (c) 2018-2026 SorachanCoin Developers
 
 Distributed under the MIT/X11 software license, see the accompanying
 file license.txt or http://www.opensource.org/licenses/mit-license.php.
@@ -14,69 +14,17 @@ LINUX BUILD NOTES
 ==========================
 
 INSTALL SorachanCoind
-[gcc4.8 / gcc6.4 / gcc8.1, Confirmed of compile has completed.]
-
-----------------------------
-Download SorachanCoin-qt
-----------------------------
-cd /usr/local/src
-git clone https://github.com/FromHDDtoSSD/SorachanCoin-qt.git
-
-----------------------------
-BOOST_1_68_0
-----------------------------
-cd /usr/local/src
-wget https://sourceforge.net/projects/boost/files/boost/1.68.0/boost_1_68_0.tar.gz/download -O boost_1_68_0.tar.gz
-
-tar zxvf boost_1_68_0.tar.gz
-cd boost_1_68_0
-./bootstrap.sh
-./b2 install -j2 --toolset=gcc --variant=release --link=static --threading=multi --with-system --with-filesystem --with-program_options --with-thread --with-chrono --prefix=/opt/boost_1_68_0
-
-----------------------------
-Berkeley DB 4.8.30
-----------------------------
-cd /usr/local/src
-wget http://download.oracle.com/berkeley-db/db-4.8.30.NC.tar.gz
-
-tar zxvf db-4.8.30.NC.tar.gz
-cd db-4.8.30.NC/build_unix/
-../dist/configure --enable-cxx --disable-shared --with-pic --prefix=/opt/db-4.8.30
-make
-make install
-
-----------------------------
-LibreSSL 2.8.2
-----------------------------
-cd /usr/local/src
-wget https://ftp.openbsd.org/pub/OpenBSD/LibreSSL/libressl-2.8.2.tar.gz -O libressl-2.8.2.tar.gz
-
-tar zxvf libressl-2.8.2.tar.gz
-cd libressl-2.8.2
-./config --prefix=/opt/libressl-2.8.2 shared
-make
-make install
-
-----------------------------
-Miniupnp
-----------------------------
-cd /usr/local/src
-git clone https://github.com/miniupnp/miniupnp.git
-
-cd miniupnp/miniupnpc
-INSTALLPREFIX=/opt/miniupnpc make install
-
-----------------------------
-Leveldb
-----------------------------
-cd /usr/local/src/SorachanCoin-qt/src/leveldb
-make
-make memenv_test
 
 ----------------------------
 SorachanCoind
 ----------------------------
-cd /usr/local/src/SorachanCoin-qt/src
-mkdir obj
-make -f makefile.linux
+
+./sora_builder.sh
+generated under ./src, "soracoind" "soracoin-cli"
+
+Automatically and statically links the necessary libraries.
+therefore, by simply executing sora_builder.sh,
+"soracoind" and "soracoin-cli" will be reliably built.
+
+
 

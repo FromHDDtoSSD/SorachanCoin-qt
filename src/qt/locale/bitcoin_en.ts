@@ -1613,8 +1613,8 @@ This label turns red, if the priority is smaller than &quot;medium&quot;.
     </message>
     <message>
         <location line="+16"/>
-        <source>Quantum and AI resistance - Schnorr aggregated signature for 5000 keys Total:</source>
-        <translation>Quantum and AI resistance - Schnorr aggregated signature for 5000 keys Total:</translation>
+        <source>Quantum and AI resistance - NIST ML-DSA-44 Total:</source>
+        <translation>Quantum and AI resistance - NIST ML-DSA-44 Total:</translation>
     </message>
     <message>
         <location line="+16"/>

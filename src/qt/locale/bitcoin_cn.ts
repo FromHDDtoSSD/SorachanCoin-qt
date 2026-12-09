@@ -3066,8 +3066,8 @@ Reduce the number of addresses involved in the address creation.</source>
     </message>
     <message>
         <location line="+16"/>
-        <source>Quantum and AI resistance - Schnorr aggregated signature for 5000 keys Total:</source>
-        <translation>量子和AI抗性 - 针对5000个密钥的Schnorr聚合签名 总计：</translation>
+        <source>Quantum and AI resistance - NIST ML-DSA-44 Total:</source>
+        <translation>量子和AI抗性 - NIST ML-DSA-44：</translation>
     </message>
     <message>
         <location line="+16"/>

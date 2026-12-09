@@ -2608,12 +2608,13 @@ static void SetQaiChangePubKey(const std::string &accountIn, CScript &scriptPubK
     if(!hd_wallet::get().enable)
         return;
 
-    const std::string label = ai_time::get_localtime_format(bitsystem::GetAdjustedTime()) + std::string("_QAI_Change_address");
+    const std::string label = ai_time::get_localtime_format(bitsystem::GetAdjustedTime()) + std::string("_ML-DSA-44_Change_address");
     const std::string account = accountIn.empty() ? label: accountIn;
     try {
         json_spirit::Array obj;
         obj.push_back(account);
-        json_spirit::Value qai = CRPCTable::getaccountschnorraddress(obj, false);
+        //json_spirit::Value qai = CRPCTable::getaccountschnorraddress(obj, false);
+        json_spirit::Value qai = CRPCTable::getaccountfips204address(obj, false);
         const std::string qaiAddress = qai.get_str();
         print_str("Change address", qaiAddress);
         CBitcoinAddress address;

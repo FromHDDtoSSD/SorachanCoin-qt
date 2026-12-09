@@ -14,13 +14,11 @@ LINUX BUILD NOTES
 ==========================
 
 INSTALL SorachanCoind
-[gcc4.8 / gcc6.4 / gcc8.1, Confirmed of compile has completed.]
 
 ----------------------------
 SorachanCoind
 ----------------------------
 
-chmod +x sora_builder.sh autogen.sh
 ./sora_builder.sh
 generated under ./src, "soracoind" "soracoin-cli"
 

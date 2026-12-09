@@ -1501,8 +1501,8 @@ This label turns red, if the priority is smaller than &quot;medium&quot;.
     </message>
     <message>
         <location line="+16"/>
-        <source>Quantum and AI resistance - Schnorr aggregated signature for 5000 keys Total:</source>
-        <translation>ECDSA, 量子AI耐性鍵, Schnorr集約署名(5000鍵)マルチシグ 残高合計：</translation>
+        <source>Quantum and AI resistance - NIST ML-DSA-44 Total:</source>
+        <translation>ECDSA, 量子AI耐性鍵, NIST ML-DSA-44 残高合計：</translation>
     </message>
     <message>
         <location line="+16"/>

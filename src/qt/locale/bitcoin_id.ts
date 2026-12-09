@@ -2257,8 +2257,8 @@ Reduce the number of addresses involved in the address creation.</source>
     </message>
     <message>
         <location line="+16"/>
-        <source>Quantum and AI resistance - Schnorr aggregated signature for 5000 keys Total:</source>
-        <translation>Tahan terhadap Quantum dan AI - Tanda tangan teragregasi Schnorr untuk 5000 kunci Total:</translation>
+        <source>Quantum and AI resistance - NIST ML-DSA-44 Total:</source>
+        <translation>Tahan terhadap Quantum dan AI - NIST ML-DSA-44 Total:</translation>
     </message>
     <message>
         <location filename="../forms/overviewpage.ui" line="88"/>

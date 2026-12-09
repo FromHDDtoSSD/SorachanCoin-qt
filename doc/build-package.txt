@@ -1,6 +1,6 @@
 Copyright (c) 2009-2012 Bitcoin Developers
 Copyright (c) 2013 NovaCoin Developers
-Copyright (c) 2018-2019 SorachanCoin Developers
+Copyright (c) 2018-2026 SorachanCoin Developers
 
 Distributed under the MIT/X11 software license, see the accompanying
 file license.txt or http://www.opensource.org/licenses/mit-license.php.
@@ -11,23 +11,16 @@ This product includes cryptographic software written by Eric Young (eay@cryptsof
 LINUX BUILD NOTES
 ==========================
 
------------------------------
-Require:
------------------------------
-openssl-devel
-boost-devel
-libdb-cxx-devel.x86_64
-zlib-devel
-
-----------------------------
-Github SorachanCoin-qt
-----------------------------
-cd /usr/local/src
-git clone https://github.com/FromHDDtoSSD/SorachanCoin-qt.git
+INSTALL SorachanCoind
 
 ----------------------------
 SorachanCoind
 ----------------------------
-cd /usr/local/src/SorachanCoin-qt/src
-make
+
+./sora_builder.sh
+generated under ./src, "soracoind" "soracoin-cli"
+
+Automatically and statically links the necessary libraries.
+therefore, by simply executing sora_builder.sh,
+"soracoind" and "soracoin-cli" will be reliably built.
 
